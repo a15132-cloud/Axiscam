@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { AxiscamLogo } from "./AxiscamLogo";
 
 interface MessageBubbleProps {
   from: "usuario" | "agente" | "sistema";
@@ -14,23 +13,18 @@ export function MessageBubble({ from, children }: MessageBubbleProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-      className={`flex items-start gap-2.5 ${esUsuario ? "flex-row-reverse" : ""}`}
+      transition={{ duration: 0.25, ease: "easeOut" }}
+      className={`flex ${esUsuario ? "justify-end" : "justify-start"}`}
     >
-      {!esUsuario && !esSistema && (
-        <div className="mt-0.5 shrink-0">
-          <AxiscamLogo size={26} animateOnMount={false} />
-        </div>
-      )}
       <div
-        className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+        className={`max-w-[85%] rounded-[var(--radius-md)] px-3.5 py-2 text-sm leading-relaxed ${
           esUsuario
-            ? "rounded-tr-sm bg-[var(--accent)] text-white"
+            ? "bg-[var(--accent)] text-white"
             : esSistema
-              ? "rounded-lg border border-dashed border-[var(--border)] bg-transparent text-[var(--muted)] text-xs italic"
-              : "rounded-tl-sm border border-[var(--border)] bg-[var(--background-elevated)]"
+              ? "border border-dashed border-[var(--border-strong)] bg-transparent text-xs italic text-[var(--muted)]"
+              : "border border-[var(--border)] bg-[var(--panel)]"
         }`}
       >
         {children}

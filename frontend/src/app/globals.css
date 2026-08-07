@@ -1,17 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0e1a;
-  --background-elevated: #10162a;
-  --foreground: #eef2ff;
-  --muted: #8b93b0;
-  --border: #232b46;
-  --accent: #3b7cff;
-  --accent-bright: #7cc4ff;
-  --accent-soft: #1447e6;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #f87171;
+  /* Paleta tomada directamente del isotipo (ver frontend/public/brand/) --
+     no son colores "de plantilla", son los tonos reales de la marca. */
+  --background: #0c0e13;
+  --panel: #14171f;
+  --panel-hover: #191c26;
+  --border: #262a35;
+  --border-strong: #363c4c;
+
+  --foreground: #eef0f4;
+  --muted: #868da0;
+  --muted-2: #5c6274;
+
+  --accent: #3d6fe0;
+  --accent-hover: #4d7eec;
+  --accent-dim: #1c2c56;
+  --accent-contrast: #e7e9ee;
+
+  --success: #2fa877;
+  --success-dim: #16302a;
+  --warning: #c99a3a;
+  --warning-dim: #332a15;
+  --danger: #d16368;
+  --danger-dim: #351d1f;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 @theme inline {
@@ -34,94 +50,55 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-feature-settings: "cv11", "ss01";
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: white;
+  background: var(--accent-dim);
+  color: var(--foreground);
 }
 
-/* Scrollbar sutil, a tono con el resto de la UI */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 *::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 *::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-strong);
   border-radius: 999px;
 }
 
-.glass-card {
-  background: color-mix(in srgb, var(--background-elevated) 88%, transparent);
+/* Panel solido: sin blur, sin glassmorphism -- un borde de 1px y ya. */
+.panel {
+  background: var(--panel);
   border: 1px solid var(--border);
-  backdrop-filter: blur(14px);
+  border-radius: var(--radius-lg);
 }
 
-.gradient-text {
-  background: linear-gradient(90deg, var(--accent-bright), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.panel-flat {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
-@keyframes grid-drift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 64px 64px;
-  }
-}
-
-.bg-grid {
+/* Textura de fondo: una sola pasada estatica, muy sutil (referencia a un
+   plano de dibujo tecnico), sin animacion ni orbes difusos. */
+.bg-blueprint {
   background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 14%, transparent) 1px, transparent 1px);
-  background-size: 64px 64px;
-  animation: grid-drift 12s linear infinite;
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 0%, black 0%, transparent 75%);
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.35;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.6;
-    transform: scale(1.08);
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
   }
 }
-
-.glow-orb {
-  animation: pulse-glow 6s ease-in-out infinite;
-  filter: blur(60px);
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer-text {
-  background: linear-gradient(
-    90deg,
-    var(--muted) 20%,
-    var(--foreground) 40%,
-    var(--foreground) 60%,
-    var(--muted) 80%
-  );
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 2.2s linear infinite;
+.animate-spin-slow {
+  animation: spin-slow 1s linear infinite;
 }

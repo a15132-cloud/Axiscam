@@ -24,33 +24,26 @@ export function StatusTimeline({ estado }: { estado: EstadoJob }) {
   const esError = estado === "error";
 
   return (
-    <div className="flex w-full items-center gap-1 overflow-x-auto px-1 py-3">
+    <div className="panel-flat flex w-full items-center gap-1 overflow-x-auto px-3 py-3">
       {PASOS.map((paso, i) => {
         const completado = i < activo || estado === "completado";
         const esActual = i === activo && estado !== "completado";
         return (
           <div key={paso.label} className="flex flex-1 items-center gap-1 last:flex-none">
             <div className="flex flex-col items-center gap-1.5">
-              <motion.div
-                initial={false}
-                animate={{
-                  backgroundColor: esError && esActual ? "var(--danger)" : completado ? "var(--accent)" : esActual ? "var(--accent-soft)" : "var(--border)",
-                  scale: esActual ? 1.15 : 1,
+              <div
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[11px] font-medium transition-colors"
+                style={{
+                  borderColor: esError && esActual ? "var(--danger)" : completado || esActual ? "var(--accent)" : "var(--border-strong)",
+                  background: completado ? "var(--accent)" : "transparent",
+                  color: completado ? "#fff" : esActual ? "var(--accent)" : "var(--muted-2)",
                 }}
-                className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white"
               >
-                {completado ? <Check size={14} /> : i + 1}
-                {esActual && !esError && (
-                  <motion.span
-                    className="absolute inset-0 rounded-full border-2 border-[var(--accent-bright)]"
-                    animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
-                    transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
-                  />
-                )}
-              </motion.div>
+                {completado ? <Check size={12} /> : i + 1}
+              </div>
               <span
                 className={`hidden text-center text-[10px] leading-tight sm:block ${
-                  esActual ? "text-[var(--foreground)]" : "text-[var(--muted)]"
+                  esActual ? "text-[var(--foreground)]" : "text-[var(--muted-2)]"
                 }`}
                 style={{ maxWidth: 64 }}
               >
@@ -58,12 +51,12 @@ export function StatusTimeline({ estado }: { estado: EstadoJob }) {
               </span>
             </div>
             {i < PASOS.length - 1 && (
-              <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-[var(--border)]">
+              <div className="h-px flex-1 bg-[var(--border)]">
                 <motion.div
-                  className="h-full bg-[var(--accent)]"
+                  className="h-px bg-[var(--accent)]"
                   initial={false}
                   animate={{ width: completado ? "100%" : "0%" }}
-                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                  transition={{ duration: 0.4, ease: "easeInOut" }}
                 />
               </div>
             )}

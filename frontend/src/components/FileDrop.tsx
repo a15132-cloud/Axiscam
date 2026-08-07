@@ -22,12 +22,7 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
   }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="glass-card w-full rounded-2xl p-5 sm:p-6"
-    >
+    <div className="panel p-4 sm:p-5">
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -39,8 +34,8 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
           setDragOver(false);
           handleFiles(e.dataTransfer.files);
         }}
-        className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition-colors ${
-          dragOver ? "border-[var(--accent-bright)] bg-[var(--accent-soft)]/10" : "border-[var(--border)]"
+        className={`flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[var(--radius-md)] border border-dashed px-6 py-9 text-center transition-colors ${
+          dragOver ? "border-[var(--accent)] bg-[var(--accent-dim)]/30" : "border-[var(--border-strong)] hover:border-[var(--muted-2)]"
         }`}
       >
         <input
@@ -54,12 +49,13 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
           {file ? (
             <motion.div
               key="file"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.9 }}
-              className="flex items-center gap-2 rounded-lg bg-[var(--background-elevated)] px-4 py-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+              className="flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--panel-hover)] px-3 py-1.5"
             >
-              <FileText size={18} className="text-[var(--accent-bright)]" />
+              <FileText size={16} className="text-[var(--accent)]" />
               <span className="max-w-[220px] truncate text-sm">{file.name}</span>
               <button
                 type="button"
@@ -71,7 +67,7 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
                 }}
                 className="ml-1 text-[var(--muted)] hover:text-[var(--danger)]"
               >
-                <X size={16} />
+                <X size={14} />
               </button>
             </motion.div>
           ) : (
@@ -80,14 +76,10 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
               className="flex flex-col items-center gap-2"
             >
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <UploadCloud size={34} className="text-[var(--accent)]" />
-              </motion.div>
+              <UploadCloud size={26} strokeWidth={1.5} className="text-[var(--muted)]" />
               <p className="text-sm text-[var(--foreground)]">
                 Arrastra el plano de la pieza o haz click para elegirlo
               </p>
@@ -102,27 +94,25 @@ export function FileDrop({ onSubmit, cargando }: FileDropProps) {
         onChange={(e) => setInstrucciones(e.target.value)}
         placeholder="Instrucciones para la pieza (opcional): material, tolerancia, cantidad..."
         rows={2}
-        className="mt-4 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2 text-sm outline-none placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
+        className="mt-3 w-full resize-none rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none placeholder:text-[var(--muted-2)] focus:border-[var(--accent)]"
       />
 
-      <motion.button
+      <button
         type="button"
         disabled={!file || cargando}
         onClick={() => file && onSubmit(file, instrucciones)}
-        whileHover={file && !cargando ? { scale: 1.02 } : undefined}
-        whileTap={file && !cargando ? { scale: 0.98 } : undefined}
-        className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-3 flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--accent)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-40"
       >
         {cargando ? (
           <>
-            <Loader2 size={16} className="animate-spin" /> Analizando plano...
+            <Loader2 size={15} className="animate-spin-slow" /> Analizando plano...
           </>
         ) : (
           <>
-            Analizar plano <ArrowRight size={16} />
+            Analizar plano <ArrowRight size={15} />
           </>
         )}
-      </motion.button>
-    </motion.div>
+      </button>
+    </div>
   );
 }

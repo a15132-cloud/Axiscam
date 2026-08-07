@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, RotateCcw, Send } from "lucide-react";
+import { AlertCircle, Loader2, RotateCcw, Send } from "lucide-react";
 import type { JobDetalle } from "@/lib/types";
 import {
   AxiscamApiError,
@@ -121,7 +121,8 @@ export function ChatShell() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-2 rounded-lg bg-[var(--danger)]/10 px-3 py-2 text-xs text-[var(--danger)]"
+            className="flex items-center gap-2 rounded-[var(--radius-sm)] px-3 py-2 text-xs"
+            style={{ background: "var(--danger-dim)", color: "var(--danger)" }}
           >
             <AlertCircle size={14} /> {error}
           </motion.div>
@@ -130,9 +131,7 @@ export function ChatShell() {
 
       {job && (
         <div className="flex flex-col gap-4">
-          <div className="glass-card rounded-2xl px-3">
-            <StatusTimeline estado={job.estado} />
-          </div>
+          <StatusTimeline estado={job.estado} />
 
           {subida && (
             <MessageBubble from="usuario">
@@ -158,7 +157,7 @@ export function ChatShell() {
               </MessageBubble>
               <button
                 onClick={reiniciar}
-                className="flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"
+                className="flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <RotateCcw size={13} /> Subir otro plano
               </button>
@@ -193,13 +192,14 @@ export function ChatShell() {
           )}
 
           {(job.estado === "modelando_solidworks" || job.estado === "generando_maquinado_mastercam") && (
-            <MessageBubble from="agente">
-              <span className="shimmer-text">Trabajando...</span>
-            </MessageBubble>
+            <div className="flex items-center gap-2 px-1 text-xs text-[var(--muted)]">
+              <Loader2 size={13} className="animate-spin-slow" />
+              Procesando...
+            </div>
           )}
 
           {job.log_eventos.length > 0 && (
-            <details className="glass-card rounded-xl px-3 py-2 text-xs text-[var(--muted)]">
+            <details className="panel-flat px-3 py-2 text-xs text-[var(--muted)]">
               <summary className="cursor-pointer select-none">Ver bitacora del agente ({job.log_eventos.length})</summary>
               <ul className="mt-2 space-y-1 font-mono text-[10px]">
                 {job.log_eventos.map((linea, i) => (
@@ -216,17 +216,15 @@ export function ChatShell() {
                 onChange={(e) => setMensajeLibre(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handleEnviarMensaje()}
                 placeholder="Enviar una instruccion o correccion al agente..."
-                className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--background-elevated)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"
+                className="flex-1 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--panel)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"
               />
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 disabled={enviandoMensaje || !mensajeLibre.trim()}
                 onClick={handleEnviarMensaje}
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)] text-white disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent)] text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40"
               >
                 <Send size={15} />
-              </motion.button>
+              </button>
             </div>
           )}
         </div>
