@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Axiscam.CadCamService.Api</RootNamespace>
+    <!--
+      En Windows se compila tambien contra las implementaciones reales de
+      SolidWorks/Mastercam (AXISCAM_WINDOWS_CADCAM). En Linux/Mac (este repo,
+      desarrollo) esas dos referencias ni siquiera se intentan restaurar, y
+      Program.cs cae siempre a Axiscam.CadCamService.Simulation, asi todo el
+      resto del stack se puede compilar y correr fuera de Windows.
+    -->
+    <DefineConstants Condition="'$(OS)' == 'Windows_NT'">$(DefineConstants);AXISCAM_WINDOWS_CADCAM</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Axiscam.CadCamService.Core\Axiscam.CadCamService.Core.csproj" />
+    <ProjectReference Include="..\Axiscam.CadCamService.Simulation\Axiscam.CadCamService.Simulation.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <ProjectReference Include="..\Axiscam.CadCamService.SolidWorks\Axiscam.CadCamService.SolidWorks.csproj" />
+    <ProjectReference Include="..\Axiscam.CadCamService.Mastercam\Axiscam.CadCamService.Mastercam.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,177 @@
+# Capa 5 - Base de conocimiento: velocidades de corte (Vc) y avances por operacion.
+#
+# Valores de referencia generales de manufactura (rangos conservadores, punto medio
+# usado por defecto), PENDIENTES DE VALIDACION con el maquinista del taller real
+# (ver docs/ROADMAP.md, Fase 2). rules.py calcula RPM = (Vc * 1000) / (pi * diametro_mm)
+# a partir de estos valores y el diametro de la herramienta seleccionada.
+
+reglas:
+  # ---- Fresado (milling) ----
+  - categoria_material: aluminio
+    operacion: fresado_desbaste
+    vc_m_min: {min: 200, medio: 300, max: 400}
+    avance_mm_diente: {min: 0.05, medio: 0.1, max: 0.15}
+    profundidad_axial_max_mm: 6
+    profundidad_radial_pct: 50
+
+  - categoria_material: aluminio
+    operacion: fresado_acabado
+    vc_m_min: {min: 300, medio: 400, max: 500}
+    avance_mm_diente: {min: 0.02, medio: 0.05, max: 0.08}
+    profundidad_axial_max_mm: 1
+    profundidad_radial_pct: 15
+
+  - categoria_material: acero
+    operacion: fresado_desbaste
+    vc_m_min: {min: 60, medio: 90, max: 120}
+    avance_mm_diente: {min: 0.05, medio: 0.08, max: 0.12}
+    profundidad_axial_max_mm: 3
+    profundidad_radial_pct: 40
+
+  - categoria_material: acero
+    operacion: fresado_acabado
+    vc_m_min: {min: 90, medio: 120, max: 150}
+    avance_mm_diente: {min: 0.02, medio: 0.04, max: 0.06}
+    profundidad_axial_max_mm: 0.5
+    profundidad_radial_pct: 10
+
+  - categoria_material: acero_inoxidable
+    operacion: fresado_desbaste
+    vc_m_min: {min: 40, medio: 60, max: 80}
+    avance_mm_diente: {min: 0.04, medio: 0.07, max: 0.1}
+    profundidad_axial_max_mm: 2.5
+    profundidad_radial_pct: 35
+    notas: "Mantener avance constante, evitar dwell para no endurecer superficialmente."
+
+  - categoria_material: acero_inoxidable
+    operacion: fresado_acabado
+    vc_m_min: {min: 70, medio: 90, max: 110}
+    avance_mm_diente: {min: 0.02, medio: 0.035, max: 0.05}
+    profundidad_axial_max_mm: 0.4
+    profundidad_radial_pct: 10
+
+  - categoria_material: laton
+    operacion: fresado_desbaste
+    vc_m_min: {min: 150, medio: 200, max: 250}
+    avance_mm_diente: {min: 0.08, medio: 0.12, max: 0.18}
+    profundidad_axial_max_mm: 5
+    profundidad_radial_pct: 50
+
+  - categoria_material: laton
+    operacion: fresado_acabado
+    vc_m_min: {min: 200, medio: 250, max: 300}
+    avance_mm_diente: {min: 0.04, medio: 0.06, max: 0.08}
+    profundidad_axial_max_mm: 1
+    profundidad_radial_pct: 15
+
+  - categoria_material: titanio
+    operacion: fresado_desbaste
+    vc_m_min: {min: 30, medio: 45, max: 60}
+    avance_mm_diente: {min: 0.04, medio: 0.06, max: 0.08}
+    profundidad_axial_max_mm: 1.5
+    profundidad_radial_pct: 25
+    notas: "Requiere refrigerante abundante; baja conductividad termica concentra calor en el filo."
+
+  - categoria_material: titanio
+    operacion: fresado_acabado
+    vc_m_min: {min: 45, medio: 55, max: 65}
+    avance_mm_diente: {min: 0.02, medio: 0.03, max: 0.04}
+    profundidad_axial_max_mm: 0.3
+    profundidad_radial_pct: 10
+
+  - categoria_material: plastico
+    operacion: fresado_desbaste
+    vc_m_min: {min: 250, medio: 350, max: 500}
+    avance_mm_diente: {min: 0.08, medio: 0.12, max: 0.2}
+    profundidad_axial_max_mm: 8
+    profundidad_radial_pct: 60
+    notas: "Vigilar generacion de calor por friccion; puede fundir/derretir localmente."
+
+  - categoria_material: plastico
+    operacion: fresado_acabado
+    vc_m_min: {min: 350, medio: 450, max: 600}
+    avance_mm_diente: {min: 0.05, medio: 0.08, max: 0.12}
+    profundidad_axial_max_mm: 1.5
+    profundidad_radial_pct: 15
+
+  # ---- Taladrado (drilling) ----
+  - categoria_material: aluminio
+    operacion: taladrado
+    vc_m_min: {min: 60, medio: 90, max: 120}
+    avance_mm_rev: {min: 0.1, medio: 0.15, max: 0.25}
+
+  - categoria_material: acero
+    operacion: taladrado
+    vc_m_min: {min: 20, medio: 30, max: 40}
+    avance_mm_rev: {min: 0.08, medio: 0.12, max: 0.18}
+
+  - categoria_material: acero_inoxidable
+    operacion: taladrado
+    vc_m_min: {min: 15, medio: 22, max: 30}
+    avance_mm_rev: {min: 0.06, medio: 0.1, max: 0.15}
+
+  - categoria_material: laton
+    operacion: taladrado
+    vc_m_min: {min: 50, medio: 70, max: 90}
+    avance_mm_rev: {min: 0.12, medio: 0.18, max: 0.25}
+
+  - categoria_material: titanio
+    operacion: taladrado
+    vc_m_min: {min: 12, medio: 18, max: 25}
+    avance_mm_rev: {min: 0.05, medio: 0.08, max: 0.12}
+
+  - categoria_material: plastico
+    operacion: taladrado
+    vc_m_min: {min: 60, medio: 100, max: 150}
+    avance_mm_rev: {min: 0.1, medio: 0.15, max: 0.25}
+
+  # ---- Roscado con macho (tapping) ----
+  # Vc de roscado tipicamente 60-70% del taladrado equivalente; avance = paso de la rosca.
+  - categoria_material: aluminio
+    operacion: roscado
+    vc_m_min: {min: 8, medio: 12, max: 15}
+
+  - categoria_material: acero
+    operacion: roscado
+    vc_m_min: {min: 6, medio: 8, max: 10}
+
+  - categoria_material: acero_inoxidable
+    operacion: roscado
+    vc_m_min: {min: 4, medio: 6, max: 8}
+
+  # ---- Torneado (turning) ----
+  - categoria_material: aluminio
+    operacion: torneado_desbaste
+    vc_m_min: {min: 200, medio: 280, max: 350}
+    avance_mm_rev: {min: 0.15, medio: 0.25, max: 0.35}
+    profundidad_axial_max_mm: 3
+
+  - categoria_material: aluminio
+    operacion: torneado_acabado
+    vc_m_min: {min: 280, medio: 350, max: 450}
+    avance_mm_rev: {min: 0.05, medio: 0.1, max: 0.15}
+    profundidad_axial_max_mm: 0.5
+
+  - categoria_material: acero
+    operacion: torneado_desbaste
+    vc_m_min: {min: 100, medio: 140, max: 180}
+    avance_mm_rev: {min: 0.15, medio: 0.2, max: 0.3}
+    profundidad_axial_max_mm: 2.5
+
+  - categoria_material: acero
+    operacion: torneado_acabado
+    vc_m_min: {min: 150, medio: 190, max: 230}
+    avance_mm_rev: {min: 0.05, medio: 0.08, max: 0.12}
+    profundidad_axial_max_mm: 0.4
+
+  - categoria_material: acero_inoxidable
+    operacion: torneado_desbaste
+    vc_m_min: {min: 70, medio: 100, max: 130}
+    avance_mm_rev: {min: 0.12, medio: 0.18, max: 0.25}
+    profundidad_axial_max_mm: 2
+
+  - categoria_material: acero_inoxidable
+    operacion: torneado_acabado
+    vc_m_min: {min: 100, medio: 130, max: 160}
+    avance_mm_rev: {min: 0.04, medio: 0.07, max: 0.1}
+    profundidad_axial_max_mm: 0.3

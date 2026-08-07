@@ -1,0 +1,78 @@
+# Capa 5 - Base de conocimiento: materiales.
+#
+# ESTE ARCHIVO ES UN PUNTO DE PARTIDA, NO UNA FUENTE DE VERDAD VALIDADA.
+# Debe revisarse y corregirse con el maquinista del taller antes de confiar en
+# el en produccion (ver docs/ROADMAP.md, Fase 2). Los valores de maquinabilidad
+# son referencias generales de la industria (base 100 = acero 1212 libre de
+# maquinado), no mediciones del taller.
+
+materiales:
+  - id: aluminio_6061
+    nombre: "Aluminio 6061-T6"
+    categoria: aluminio
+    dureza_hb: 95
+    maquinabilidad_pct: 90
+    notas: "Muy comun para prototipos y piezas estructurales ligeras. Buena maquinabilidad."
+
+  - id: aluminio_7075
+    nombre: "Aluminio 7075-T6"
+    categoria: aluminio
+    dureza_hb: 150
+    maquinabilidad_pct: 70
+    notas: "Mas resistente que 6061, mas dificil de maquinar. Usado en piezas aeroespaciales."
+
+  - id: acero_1018
+    nombre: "Acero 1018 (bajo carbono)"
+    categoria: acero
+    dureza_hb: 126
+    maquinabilidad_pct: 70
+    notas: "Acero de proposito general, buena soldabilidad y maquinabilidad."
+
+  - id: acero_4140
+    nombre: "Acero 4140 (aleado, templado y revenido)"
+    categoria: acero
+    dureza_hb: 285
+    maquinabilidad_pct: 55
+    notas: "Mayor resistencia, usado en flechas y componentes estructurales criticos."
+
+  - id: acero_inoxidable_304
+    nombre: "Acero inoxidable 304"
+    categoria: acero_inoxidable
+    dureza_hb: 150
+    maquinabilidad_pct: 45
+    notas: "Se endurece por trabajo en frio; requiere avance constante para evitar endurecimiento superficial."
+
+  - id: acero_inoxidable_316
+    nombre: "Acero inoxidable 316"
+    categoria: acero_inoxidable
+    dureza_hb: 149
+    maquinabilidad_pct: 40
+    notas: "Mayor resistencia a la corrosion que 304, similar dificultad de maquinado."
+
+  - id: laton_360
+    nombre: "Laton 360 (free-cutting brass)"
+    categoria: laton
+    dureza_hb: 78
+    maquinabilidad_pct: 100
+    notas: "Referencia estandar de maquinabilidad; excelente para roscado y torneado."
+
+  - id: titanio_grado5
+    nombre: "Titanio Grado 5 (Ti-6Al-4V)"
+    categoria: titanio
+    dureza_hb: 334
+    maquinabilidad_pct: 22
+    notas: "Baja conductividad termica, requiere velocidades bajas y refrigeracion abundante."
+
+  - id: delrin_acetal
+    nombre: "Delrin / Acetal (POM)"
+    categoria: plastico
+    dureza_hb: null
+    maquinabilidad_pct: 120
+    notas: "Plastico de ingenieria, muy maquinable, buena estabilidad dimensional."
+
+  - id: nylon_6_6
+    nombre: "Nylon 6/6"
+    categoria: plastico
+    dureza_hb: null
+    maquinabilidad_pct: 100
+    notas: "Absorbe humedad, puede variar dimensionalmente; cuidado con acabado superficial por derrape de herramienta."

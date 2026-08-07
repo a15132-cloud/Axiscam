@@ -1,0 +1,120 @@
+# Capa 5 - Base de conocimiento: catalogo de herramientas de corte.
+#
+# PUNTO DE PARTIDA generico, no el catalogo real del taller. Ajustar a las
+# herramientas fisicas que el taller de Haas realmente tiene en su torreta/carrusel
+# (ver docs/ROADMAP.md, Fase 2).
+
+herramientas:
+  - id: broca_hss_3mm
+    tipo: broca
+    material_herramienta: HSS
+    diametro_mm: 3
+    numero_flautas: 2
+    aplica_a_features: [barreno]
+    notas: "Brocas pequenas (<6mm) en HSS son suficientes para la mayoria de materiales blandos."
+
+  - id: broca_carburo_6mm
+    tipo: broca
+    material_herramienta: carburo
+    diametro_mm: 6
+    numero_flautas: 2
+    aplica_a_features: [barreno]
+
+  - id: broca_carburo_8mm
+    tipo: broca
+    material_herramienta: carburo
+    diametro_mm: 8
+    numero_flautas: 2
+    aplica_a_features: [barreno]
+
+  - id: broca_carburo_10mm
+    tipo: broca
+    material_herramienta: carburo
+    diametro_mm: 10
+    numero_flautas: 2
+    aplica_a_features: [barreno]
+
+  - id: broca_carburo_12mm
+    tipo: broca
+    material_herramienta: carburo
+    diametro_mm: 12
+    numero_flautas: 2
+    aplica_a_features: [barreno]
+
+  - id: fresa_plana_carburo_6mm
+    tipo: fresa_plana
+    material_herramienta: carburo
+    diametro_mm: 6
+    numero_flautas: 4
+    recubrimiento: TiAlN
+    aplica_a_features: [bolsillo, ranura, contorno_exterior, escalon]
+
+  - id: fresa_plana_carburo_10mm
+    tipo: fresa_plana
+    material_herramienta: carburo
+    diametro_mm: 10
+    numero_flautas: 4
+    recubrimiento: TiAlN
+    aplica_a_features: [bolsillo, ranura, contorno_exterior, escalon]
+
+  - id: fresa_plana_carburo_12mm
+    tipo: fresa_plana
+    material_herramienta: carburo
+    diametro_mm: 12
+    numero_flautas: 4
+    recubrimiento: TiAlN
+    aplica_a_features: [bolsillo, ranura, contorno_exterior, escalon]
+
+  - id: fresa_bola_carburo_6mm
+    tipo: fresa_bola
+    material_herramienta: carburo
+    diametro_mm: 6
+    numero_flautas: 2
+    recubrimiento: TiAlN
+    aplica_a_features: [superficie_revolucion]
+
+  - id: fresa_chaflan_45deg
+    tipo: fresa_chaflan
+    material_herramienta: carburo
+    diametro_mm: 10
+    angulo_deg: 45
+    aplica_a_features: [chaflan]
+
+  - id: fresa_redondeo_r3
+    tipo: fresa_redondeo
+    material_herramienta: carburo
+    radio_mm: 3
+    aplica_a_features: [redondeo]
+
+  - id: macho_m6x1
+    tipo: macho_roscar
+    material_herramienta: HSS-Co
+    designacion: "M6x1.0"
+    diametro_mm: 6
+    aplica_a_features: [barreno_roscado]
+
+  - id: macho_m8x1_25
+    tipo: macho_roscar
+    material_herramienta: HSS-Co
+    designacion: "M8x1.25"
+    diametro_mm: 8
+    aplica_a_features: [barreno_roscado]
+
+  - id: macho_m10x1_5
+    tipo: macho_roscar
+    material_herramienta: HSS-Co
+    designacion: "M10x1.5"
+    diametro_mm: 10
+    aplica_a_features: [barreno_roscado]
+
+  - id: herramienta_torneado_desbaste_carburo
+    tipo: herramienta_torneado_exterior
+    material_herramienta: carburo
+    insertos: "CNMG"
+    aplica_a_features: [superficie_revolucion, contorno_exterior]
+
+  - id: herramienta_roscado_exterior
+    tipo: herramienta_roscado_exterior
+    material_herramienta: carburo
+    insertos: "16ER"
+    aplica_a_features: [rosca_exterior]

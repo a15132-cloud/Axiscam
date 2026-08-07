@@ -1,0 +1,33 @@
+{
+  "_comentario": "Catalogo de postprocesadores de Mastercam por maquina/control. Axiscam se vende a distintos talleres con distintas maquinas -- este archivo es lo que cambia por cliente, nunca el codigo. 'archivoPost' es el .pst real de Mastercam para esa maquina/control, provisto por el taller o por CNC Software/el distribuidor.",
+  "postprocesadores": [
+    {
+      "id": "haas_vf2_mill",
+      "nombreMaquina": "Haas VF-2",
+      "controlador": "Haas NGC",
+      "tipoMaquina": "fresadora_3ejes",
+      "archivoPost": "HAAS_VF2.pst"
+    },
+    {
+      "id": "haas_st20_torno",
+      "nombreMaquina": "Haas ST-20",
+      "controlador": "Haas NGC",
+      "tipoMaquina": "torno",
+      "archivoPost": "HAAS_ST20.pst"
+    },
+    {
+      "id": "fanuc_generico_mill",
+      "nombreMaquina": "Generico Fanuc",
+      "controlador": "Fanuc 0i/30i",
+      "tipoMaquina": "fresadora_3ejes",
+      "archivoPost": "FANUC_GENERIC.pst"
+    },
+    {
+      "id": "siemens_generico_mill",
+      "nombreMaquina": "Generico Siemens",
+      "controlador": "Siemens 840D",
+      "tipoMaquina": "fresadora_3ejes",
+      "archivoPost": "SIEMENS_840D_GENERIC.pst"
+    }
+  ]
+}

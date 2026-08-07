@@ -1,0 +1,25 @@
+# --- Python (orchestrator) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg
+
+# --- Node (frontend) ---
+node_modules/
+.next/
+out/
+.env*.local
+.env.local
+
+# --- .NET (cadcam-service) ---
+bin/
+obj/
+*.user
+
+# --- General ---
+.DS_Store
+*.log
